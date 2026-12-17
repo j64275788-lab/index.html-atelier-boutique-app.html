@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="am" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Atelier Boutique | አቴሊየር ቡቲክ</title>
+<meta name="theme-color" content="#070b14" id="meta-theme-color" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Atelier Boutique" />
+<link rel="apple-touch-icon" id="apple-touch-icon" href="" />
+<link rel="manifest" id="pwa-manifest" href="" />
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-elevated: rgba(15, 23, 42, 0.74);
+    --surface: rgba(17, 24, 39, 0.8);
+    --surface-solid: #111827;
+    --surface-hover: rgba(30, 41, 59, 0.92);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --accent: #3b82f6;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --accent-text: #ffffff;
+    --pill-bg: rgba(15, 23, 42, 0.86);
+    --pill-active: rgba(59, 130, 246, 0.24);
+    --pill-border: rgba(148, 163, 184, 0.22);
+    --success: #10b981;
+    --danger: #ef4444;
+    --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.light {
+    --bg: #f1f5f9;
+    --bg-elevated: rgba(255, 255, 255, 0.8);
+    --surface: rgba(255, 255, 255, 0.88);
+    --surface-solid: #ffffff;
+    --surface-hover: rgba(241, 245, 249, 0.96);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: rgba(15, 23, 42, 0.1);
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.12);
+    --accent-text: #ffffff;
+    --pill-bg: rgba(255, 255, 255, 0.9);
+    --pill-active: rgba(37, 99, 235, 0.14);
+    --pill-border: rgba(15, 23, 42, 0.12);
+    --shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.35s var(--ease), color 0.28s var(--ease), border-color 0.3s var(--ease), transform 0.25s var(--ease), box-shadow 0.3s var(--ease);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", "Noto Sans Arabic", sans-serif;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    max-width: 540px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-bottom: 112px;
+    position: relative;
+  }
+
+  .glass-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px 12px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1e3a8a, var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  }
+
+  .brand-kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .brand-title {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .icon-btn {
+    height: 36px;
+    min-width: 36px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-hover);
+  }
+
+  .lang-menu {
+    position: absolute;
+    top: 44px;
+    right: 0;
+    width: 176px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 6px;
+    z-index: 60;
+    display: none;
+  }
+
+  .lang-menu.open {
+    display: block;
+  }
+
+  .lang-option {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: start;
+  }
+
+  .lang-option:hover, .lang-option.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .search-wrap {
+    margin-top: 12px;
+    position: relative;
+  }
+
+  .search-input-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 14px;
+  }
+
+  .search-input-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search-input-box input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .clear-btn {
+    border: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+  }
+
+  .clear-btn.visible {
+    display: inline-block;
+  }
+
+  .suggestions-box {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 6px;
+    z-index: 55;
+    display: none;
+  }
+
+  .suggestions-box.open {
+    display: block;
+  }
+
+  .suggestion-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: start;
+  }
+
+  .suggestion-item:hover {
+    background: var(--surface-hover);
+  }
+
+  .cats-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 16px 4px;
+    scrollbar-width: none;
+  }
+
+  .cats-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cat-chip.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .view-section {
+    padding: 12px 16px;
+    display: none;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  .banner-card {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.55), rgba(15, 23, 42, 0.92));
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 24px;
+    padding: 18px;
+    color: #f8fafc;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  html.light .banner-card {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+  }
+
+  .banner-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .banner-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 4px;
+  }
+
+  .banner-desc {
+    font-size: 12px;
+    opacity: 0.88;
+    margin: 0;
+  }
+
+  .banner-btn {
+    border: 0;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .section-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .product-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .badge-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .price-label {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .art-stage {
+    height: 150px;
+    border-radius: 18px;
+    background: rgba(148, 163, 184, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .product-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+
+  .color-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .swatches {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .swatch-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .swatch-btn.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 4px var(--accent);
+  }
+
+  .color-name {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .size-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .size-btn {
+    min-width: 40px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .size-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .add-cart-btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-text);
+    padding: 12px 16px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .add-cart-btn:hover {
+    filter: brightness(1.06);
+  }
+
+  .card-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .field-group {
+    margin-bottom: 12px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .field-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 14px;
+    outline: 0;
+  }
+
+  .field-input:focus {
+    border-color: var(--accent);
+  }
+
+  .payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 8px;
+  }
+
+  .pay-card {
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .pay-card.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .pay-name {
+    font-size: 13px;
+    font-weight: 800;
+    display: block;
+  }
+
+  .pay-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .cbe-box {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    display: none;
+  }
+
+  .cbe-box.open {
+    display: block;
+  }
+
+  .floating-nav-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .floating-nav {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 440px;
+    background: var(--pill-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--pill-border);
+    border-radius: 999px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .nav-tab {
+    pointer-events: auto;
+    position: relative;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-tab.active {
+    background: var(--pill-active);
+    color: var(--accent);
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: 4px;
+    right: 18%;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  .cart-badge.visible {
+    display: inline-flex;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(8px);
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  .btn-primary {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  .saved-email-chip {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    text-align: start;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--surface-solid);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    z-index: 95;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="glass-header">
+    <div class="header-top">
+      <div class="brand-box">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a2.5 2.5 0 0 0-2.5 2.5c0 1.2.8 2 1.8 2.4L4 12.5A2.2 2.2 0 0 0 5.3 16.5h13.4a2.2 2.2 0 0 0 1.3-4l-7.3-4.6c1-.4 1.8-1.2 1.8-2.4A2.5 2.5 0 0 0 12 3Z"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div class="brand-kicker">ATELIER BOUTIQUE</div>
+          <div class="brand-title" id="ui-brand-title">አቴሊየር ቡቲክ</div>
+          <div class="brand-sub" id="ui-user-status">እንግዳ ደንበኛ</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-lang-toggle" aria-label="Language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="ui-lang-code">AM</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Theme">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="theme-icon-sun" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-auth-open" aria-label="Account">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+
+        <div class="lang-menu" id="lang-menu">
+          <button type="button" class="lang-option active" data-lang="am"><span>አማርኛ</span><span>AM</span></button>
+          <button type="button" class="lang-option" data-lang="en"><span>English</span><span>EN</span></button>
+          <button type="button" class="lang-option" data-lang="ar"><span>العربية</span><span>AR</span></button>
+          <button type="button" class="lang-option" data-lang="fr"><span>Français</span><span>FR</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-input-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="global-search" autocomplete="off" placeholder="ልብስ፣ ጃኬት፣ ጫማ ይፈልጉ..." />
+        <button type="button" class="clear-btn" id="btn-clear-search">× አጽዳ</button>
+      </div>
+      <div class="suggestions-box" id="search-suggestions"></div>
+    </div>
+  </header>
+
+  <div class="cats-row" id="category-row">
+    <button type="button" class="cat-chip active" data-cat="all" id="cat-all">ሁሉም</button>
+    <button type="button" class="cat-chip" data-cat="shoes" id="cat-shoes">ጫማ</button>
+    <button type="button" class="cat-chip" data-cat="men" id="cat-men">ወንዶች</button>
+    <button type="button" class="cat-chip" data-cat="women" id="cat-women">ሴቶች</button>
+    <button type="button" class="cat-chip" data-cat="habesha" id="cat-habesha">ሀበሻ</button>
+  </div>
+
+  <!-- HOME VIEW -->
+  <main class="view-section active" id="view-home">
+    <div class="banner-card">
+      <div>
+        <span class="banner-tag" id="ui-banner-tag">አንድ ንክኪ ከለር</span>
+        <h1 class="banner-title" id="ui-banner-title">ከለሩን እዚሁ ይቀይሩ</h1>
+        <p class="banner-desc" id="ui-banner-desc">ልብስ እና ጫማ በአንድ ንክኪ ይምረጡ</p>
+      </div>
+      <button type="button" class="banner-btn" id="btn-banner-shoes">ጫማ</button>
+    </div>
+
+    <div class="section-head">
+      <h2 id="ui-catalog-heading">ሁሉም ልብስ እና ጫማ</h2>
+      <span class="section-count" id="ui-product-count">0</span>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <!-- SEARCH VIEW -->
+  <main class="view-section" id="view-search">
+    <div class="section-head">
+      <h2 id="ui-search-heading">ፈጣን ፍለጋ</h2>
+      <span class="section-count" id="ui-search-count">0</span>
+    </div>
+    <div class="product-grid" id="search-results-grid"></div>
+  </main>
+
+  <!-- CART VIEW -->
+  <main class="view-section" id="view-cart">
+    <div class="section-head">
+      <h2 id="ui-cart-heading">የግዢ ቅርጫት</h2>
+      <span class="section-count" id="ui-cart-items-count">0</span>
+    </div>
+
+    <div id="cart-items-container"></div>
+
+    <div class="card-panel" id="checkout-panel">
+      <h3 style="margin:0 0 12px;font-size:15px;font-weight:800;" id="ui-delivery-title">የመላኪያ እና የክፍያ መረጃ</h3>
+
+      <div class="field-group">
+        <label id="ui-lbl-name">ሙሉ ስም</label>
+        <input type="text" class="field-input" id="chk-name" placeholder="ለምሳሌ፡ ዳዊት ተስፋዬ" />
+      </div>
+
+      <div class="field-group">
+        <label id="ui-lbl-phone">ስልክ ቁጥር</label>
+        <input type="tel" class="field-input" id="chk-phone" placeholder="09..." />
+      </div>
+
+      <div class="field-group">
+        <label id="ui-lbl-city">ከተማ / አድራሻ</label>
+        <input type="text" class="field-input" id="chk-address" placeholder="አዲስ አበባ - ቦሌ / ፒያሳ..." />
+      </div>
+
+      <div class="field-group">
+        <label id="ui-lbl-payment">የመክፈያ አማራጭ ይምረጡ</label>
+        <div class="payment-grid" id="payment-methods">
+          <button type="button" class="pay-card active" data-pay="telebirr">
+            <span class="pay-name">Telebirr (ቴሌብር)</span>
+            <span class="pay-sub">ፈጣን ሞባይል ክፍያ</span>
+          </button>
+          <button type="button" class="pay-card" data-pay="cbebirr">
+            <span class="pay-name">CBE Birr (ሲቢኢ ብር)</span>
+            <span class="pay-sub">የንግድ ባንክ ሞባይል</span>
+          </button>
+          <button type="button" class="pay-card" data-pay="cbetransfer">
+            <span class="pay-name">CBE Transfer</span>
+            <span class="pay-sub">ባንክ ማስተላለፍ (FT)</span>
+          </button>
+          <button type="button" class="pay-card" data-pay="mpesa">
+            <span class="pay-name">M-Pesa (ኤም-ፔሳ)</span>
+            <span class="pay-sub">ዲጂታል ቦርሳ</span>
+          </button>
+          <button type="button" class="pay-card" data-pay="chapa">
+            <span class="pay-name">Card / Chapa</span>
+            <span class="pay-sub">ቪዛ / ማስተርካርድ / ቻፓ</span>
+          </button>
+          <button type="button" class="pay-card" data-pay="cod">
+            <span class="pay-name">Cash on Delivery</span>
+            <span class="pay-sub">ሲደርስ በጥሬ ገንዘብ</span>
+          </button>
+        </div>
+
+        <div class="cbe-box" id="cbe-transfer-box">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">CBE Account: <span id="cbe-acc-num">1000482910384</span></div>
+          <button type="button" class="clear-btn visible" id="btn-copy-cbe" style="margin-bottom:8px;">አካውንት ቅዳ</button>
+          <input type="text" class="field-input" id="chk-ft-ref" placeholder="የ FT ማጣቀሻ ቁጥር ያስገቡ" />
+        </div>
+      </div>
+
+      <div id="checkout-summary" style="border-top:1px solid var(--border);padding-top:12px;margin:12px 0;font-size:13px;"></div>
+
+      <button type="button" class="btn-primary" id="btn-pay-now">አሁን ይክፈሉ እና ይዘዙ</button>
+    </div>
+  </main>
+
+  <!-- ORDERS VIEW -->
+  <main class="view-section" id="view-orders">
+    <div class="section-head">
+      <h2 id="ui-orders-heading">ትዕዛዞቼ</h2>
+      <span class="section-count" id="ui-orders-count">0</span>
+    </div>
+    <div id="orders-container"></div>
+  </main>
+
+  <!-- FLOATING PILL NAVIGATION -->
+  <div class="floating-nav-wrap">
+    <nav class="floating-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-tab active" data-tab="home" onclick="setTab('home')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span id="nav-home">መነሻ</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="search" onclick="setTab('search')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span id="nav-search">ፍለጋ</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="cart" onclick="setTab('cart')">
+        <span class="cart-badge" id="nav-cart-badge">0</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span id="nav-cart">ቅርጫት</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-tab="orders" onclick="setTab('orders')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span id="nav-orders">ትዕዛዝ</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- GOOGLE ACCOUNT MODAL -->
+<div class="modal-backdrop" id="google-modal">
+  <div class="modal-card">
+    <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;" id="gmodal-title">Google አካውንት ይምረጡ ወይም ያስገቡ</h3>
+    <p style="margin:0 0 14px;font-size:12px;color:var(--text-muted);" id="gmodal-desc">በዚህ ስልክ ላይ የተቀመጠውን የራስዎን ኢሜይል ይምረጡ ወይም አዲስ ኢሜይል ያስገቡ።</p>
+
+    <div id="saved-emails-list"></div>
+
+    <div class="field-group" style="margin-top:10px;">
+      <label id="gmodal-input-label">የእርስዎ ኢሜይል አድራሻ</label>
+      <input type="email" class="field-input" id="google-email-input" placeholder="name@gmail.com" />
+    </div>
+
+    <button type="button" class="btn-primary" id="btn-confirm-google-email">በዚህ ኢሜይል ይቀጥሉ</button>
+    <button type="button" class="btn-secondary" id="btn-close-google-modal">ዝጋ</button>
+  </div>
+</div>
+
+<!-- PAYMENT PIN & RECEIPT MODAL -->
+<div class="modal-backdrop" id="pay-modal">
+  <div class="modal-card">
+    <div id="pay-step-pin">
+      <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;" id="pay-modal-title">ክፍያ ያረጋግጡ</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);" id="pay-modal-summary"></p>
+      <div class="field-group" id="pin-input-wrap">
+        <label>PIN / ማረጋገጫ ኮድ</label>
+        <input type="password" maxlength="6" class="field-input" id="pay-pin-input" placeholder="****" />
+      </div>
+      <button type="button" class="btn-primary" id="btn-submit-payment">ክፍያውን ያጽድቁ</button>
+      <button type="button" class="btn-secondary" id="btn-cancel-pay-modal">ሰርዝ</button>
+    </div>
+
+    <div id="pay-step-receipt" style="display:none;">
+      <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:var(--success);">ክፍያ ተሳክቷል • ደረሰኝ</h3>
+      <div id="receipt-details" style="font-size:13px;line-height:1.6;margin:10px 0 16px;"></div>
+      <button type="button" class="btn-primary" id="btn-view-orders-now">ትዕዛዞቼን ይመልከቱ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const I18N = {
+  am: {
+    brandTitle: "አቴሊየር ቡቲክ",
+    guest: "እንግዳ ደንበኛ",
+    signedInAs: "የገቡት በ፡ ",
+    searchPlaceholder: "ልብስ፣ ጃኬት፣ ጫማ ይፈልጉ...",
+    clear: "× አጽዳ",
+    catAll: "ሁሉም",
+    catShoes: "ጫማ",
+    catMen: "ወንዶች",
+    catWomen: "ሴቶች",
+    catHabesha: "ሀበሻ",
+    bannerTag: "አንድ ንክኪ ከለር",
+    bannerTitle: "ከለሩን እዚሁ ይቀይሩ",
+    bannerDesc: "ልብስ እና ጫማ በአንድ ንክኪ ይምረጡ",
+    catalogHeading: "ሁሉም ልብስ እና ጫማ",
+    searchHeading: "ፈጣን ፍለጋ",
+    cartHeading: "የግዢ ቅርጫት",
+    ordersHeading: "ትዕዛዞቼ",
+    navHome: "መነሻ",
+    navSearch: "ፍለጋ",
+    navCart: "ቅርጫት",
+    navOrders: "ትዕዛዝ",
+    addToCart: "ወደ ቅርጫት ጨምር",
+    addedToast: "ወደ ቅርጫት ተጨምሯል",
+    emptyCart: "የግዢ ቅርጫትዎ ባዶ ነው።",
+    emptyOrders: "እስካሁን ምንም ትዕዛዝ የለም።",
+    deliveryTitle: "የመላኪያ እና የክፍያ መረጃ",
+    lblName: "ሙሉ ስም",
+    lblPhone: "ስልክ ቁጥር",
+    lblCity: "ከተማ / አድራሻ",
+    lblPayment: "የመክፈያ አማራጭ ይምረጡ",
+    payNow: "አሁን ይክፈሉ እና ይዘዙ",
+    subtotal: "ድምር እቃዎች",
+    deliveryFee: "የመላኪያ ክፍያ",
+    free: "ነጻ",
+    total: "ጠቅላላ ክፍያ",
+    cancelOrder: "ትዕዛዝ ሰርዝ",
+    reorder: "እንደገና እዘዝ"
+  },
+  en: {
+    brandTitle: "Atelier Boutique",
+    guest: "Guest Shopper",
+    signedInAs: "Signed in: ",
+    searchPlaceholder: "Search clothing, jackets, shoes...",
+    clear: "× Clear",
+    catAll: "All",
+    catShoes: "Shoes",
+    catMen: "Men",
+    catWomen: "Women",
+    catHabesha: "Habesha",
+    bannerTag: "One-Tap Color",
+    bannerTitle: "Switch Colors Live",
+    bannerDesc: "Pick apparel & footwear in one tap",
+    catalogHeading: "All Apparel & Footwear",
+    searchHeading: "Instant Search",
+    cartHeading: "Shopping Cart",
+    ordersHeading: "My Orders",
+    navHome: "Home",
+    navSearch: "Search",
+    navCart: "Cart",
+    navOrders: "Orders",
+    addToCart: "Add to Cart",
+    addedToast: "Added to cart",
+    emptyCart: "Your shopping cart is empty.",
+    emptyOrders: "No orders placed yet.",
+    deliveryTitle: "Delivery & Payment Details",
+    lblName: "Full Name",
+    lblPhone: "Phone Number",
+    lblCity: "City / Address",
+    lblPayment: "Select Payment Method",
+    payNow: "Pay & Place Order",
+    subtotal: "Subtotal",
+    deliveryFee: "Delivery",
+    free: "Free",
+    total: "Total",
+    cancelOrder: "Cancel Order",
+    reorder: "Reorder"
+  },
+  ar: {
+    brandTitle: "أتيليه بوتيك",
+    guest: "متسوق زائر",
+    signedInAs: "تم الدخول: ",
+    searchPlaceholder: "ابحث عن ملابس، جاكيت، أحذية...",
+    clear: "× مسح",
+    catAll: "الكل",
+    catShoes: "أحذية",
+    catMen: "رجال",
+    catWomen: "نساء",
+    catHabesha: "حبشي",
+    bannerTag: "تغيير اللون بلمسة",
+    bannerTitle: "غيّر اللون مباشرة",
+    bannerDesc: "اختر الملابس والأحذية بلمسة واحدة",
+    catalogHeading: "جميع الملابس والأحذية",
+    searchHeading: "بحث سريع",
+    cartHeading: "سلة التسوق",
+    ordersHeading: "طلباتي",
+    navHome: "الرئيسية",
+    navSearch: "بحث",
+    navCart: "السلة",
+    navOrders: "الطلبات",
+    addToCart: "أضف إلى السلة",
+    addedToast: "تمت الإضافة إلى السلة",
+    emptyCart: "سلة التسوق فارغة.",
+    emptyOrders: "لا توجد طلبات بعد.",
+    deliveryTitle: "بيانات التوصيل والدفع",
+    lblName: "الاسم الكامل",
+    lblPhone: "رقم الهاتف",
+    lblCity: "المدينة / العنوان",
+    lblPayment: "اختر طريقة الدفع",
+    payNow: "ادفع وأكد الطلب",
+    subtotal: "المجموع الفرعي",
+    deliveryFee: "التوصيل",
+    free: "مجاني",
+    total: "الإجمالي",
+    cancelOrder: "إلغاء الطلب",
+    reorder: "إعادة الطلب"
+  },
+  fr: {
+    brandTitle: "Atelier Boutique",
+    guest: "Client Invité",
+    signedInAs: "Connecté : ",
+    searchPlaceholder: "Rechercher vêtements, vestes, chaussures...",
+    clear: "× Effacer",
+    catAll: "Tout",
+    catShoes: "Chaussures",
+    catMen: "Homme",
+    catWomen: "Femme",
+    catHabesha: "Habesha",
+    bannerTag: "Couleur en 1 clic",
+    bannerTitle: "Changez la couleur ici",
+    bannerDesc: "Choisissez vêtements et chaussures facilement",
+    catalogHeading: "Vêtements & Chaussures",
+    searchHeading: "Recherche rapide",
+    cartHeading: "Panier",
+    ordersHeading: "Mes commandes",
+    navHome: "Accueil",
+    navSearch: "Recherche",
+    navCart: "Panier",
+    navOrders: "Commandes",
+    addToCart: "Ajouter au panier",
+    addedToast: "Ajouté au panier",
+    emptyCart: "Votre panier est vide.",
+    emptyOrders: "Aucune commande pour le moment.",
+    deliveryTitle: "Livraison et paiement",
+    lblName: "Nom complet",
+    lblPhone: "Téléphone",
+    lblCity: "Ville / Adresse",
+    lblPayment: "Choisir le paiement",
+    payNow: "Payer et commander",
+    subtotal: "Sous-total",
+    deliveryFee: "Livraison",
+    free: "Gratuit",
+    total: "Total",
+    cancelOrder: "Annuler",
+    reorder: "Recommander"
+  }
+};
+
+const PRODUCTS = [
+  {
+    id: "p1", category: "men", type: "jacket", price: 2250, sizes: ["S", "M", "L", "XL"],
+    title: { am: "ክላሲክ ጂንስ ጃኬት", en: "Classic Denim Jacket", ar: "جاكيت جينز كلاسيكي", fr: "Veste en Jean Classique" },
+    badge: { am: "ወንዶች", en: "Men", ar: "رجال", fr: "Homme" },
+    colors: [
+      { name: { am: "ዲኒም ሰማያዊ", en: "Denim Blue", ar: "أزرق دنيم", fr: "Bleu Denim" }, hex: "#3b6998" },
+      { name: { am: "ካርቦን ጥቁር", en: "Carbon Black", ar: "أسود كربوني", fr: "Noir Carbone" }, hex: "#1f2937" },
+      { name: { am: "ወይራ አረንጓዴ", en: "Olive Green", ar: "أخضر زيتوني", fr: "Vert Olive" }, hex: "#4d7c0f" }
+    ]
+  },
+  {
+    id: "p2", category: "shoes", type: "shoe", price: 3400, sizes: ["40", "41", "42", "43", "44"],
+    title: { am: "ስፖርት ጫማ ፕሮ", en: "Sport Sneaker Pro", ar: "حذاء رياضي برو", fr: "Basket Sport Pro" },
+    badge: { am: "ጫማ", en: "Shoes", ar: "أحذية", fr: "Chaussures" },
+    colors: [
+      { name: { am: "ሰማያዊ እና ነጭ", en: "Blue & White", ar: "أزرق وأبيض", fr: "Bleu & Blanc" }, hex: "#2563eb" },
+      { name: { am: "ጥቁር", en: "Midnight Black", ar: "أسود ليلي", fr: "Noir Minuit" }, hex: "#111827" },
+      { name: { am: "ቀይ", en: "Crimson Red", ar: "أحمر قرمزي", fr: "Rouge Cramoisi" }, hex: "#dc2626" }
+    ]
+  },
+  {
+    id: "p3", category: "women", type: "dress", price: 2850, sizes: ["S", "M", "L"],
+    title: { am: "ዘመናዊ ቀሚስ", en: "Modern Midi Dress", ar: "فستان عصري متوسط", fr: "Robe Midi Moderne" },
+    badge: { am: "ሴቶች", en: "Women", ar: "نساء", fr: "Femme" },
+    colors: [
+      { name: { am: "ሮያል ሰማያዊ", en: "Royal Blue", ar: "أزرق ملكي", fr: "Bleu Royal" }, hex: "#1d4ed8" },
+      { name: { am: "ጥቁር", en: "Jet Black", ar: "أسود داكن", fr: "Noir Jais" }, hex: "#18181b" },
+      { name: { am: "ወርቃማ", en: "Warm Sand", ar: "رملي دافئ", fr: "Sable Chaud" }, hex: "#d97706" }
+    ]
+  },
+  {
+    id: "p4", category: "habesha", type: "habesha", price: 4600, sizes: ["S", "M", "L", "XL"],
+    title: { am: "የጥልፍ ሀበሻ ቀሚስ", en: "Embroidered Habesha Set", ar: "طقم حبشي مطرز", fr: "Ensemble Habesha Brodé" },
+    badge: { am: "ሀበሻ", en: "Habesha", ar: "حبشي", fr: "Habesha" },
+    colors: [
+      { name: { am: "ነጭ እና ወርቅ", en: "Ivory & Gold", ar: "عاجي وذهبي", fr: "Ivoire & Or" }, hex: "#eab308" },
+      { name: { am: "ጥቁር እና ብር", en: "Black & Silver", ar: "أسود وفضي", fr: "Noir & Argent" }, hex: "#334155" },
+      { name: { am: "ሰማያዊ ጥልፍ", en: "Sapphire Trim", ar: "أزرق ياقوتي", fr: "Bleu Saphir" }, hex: "#2563eb" }
+    ]
+  },
+  {
+    id: "p5", category: "shoes", type: "shoe", price: 3900, sizes: ["38", "39", "40", "41", "42"],
+    title: { am: "የቆዳ ቦት ጫማ", en: "Urban Leather Boots", ar: "حذاء جلدي حضري", fr: "Bottines en Cuir" },
+    badge: { am: "ጫማ", en: "Shoes", ar: "أحذية", fr: "Chaussures" },
+    colors: [
+      { name: { am: "ቡናማ ቆዳ", en: "Cognac Brown", ar: "بني كونياك", fr: "Brun Cognac" }, hex: "#92400e" },
+      { name: { am: "ጥቁር", en: "Obsidian Black", ar: "أسود داكن", fr: "Noir Obsidienne" }, hex: "#0f172a" }
+    ]
+  },
+  {
+    id: "p6", category: "men", type: "shirt", price: 1450, sizes: ["S", "M", "L", "XL"],
+    title: { am: "ጥጥ ሸሚዝ", en: "Oxford Cotton Shirt", ar: "قميص قطني أوكسفورد", fr: "Chemise Coton Oxford" },
+    badge: { am: "ወንዶች", en: "Men", ar: "رجال", fr: "Homme" },
+    colors: [
+      { name: { am: "ነጭ", en: "Crisp White", ar: "أبيض ناصع", fr: "Blanc Pur" }, hex: "#e2e8f0" },
+      { name: { am: "ሰማያዊ", en: "Sky Blue", ar: "أزرق سماوي", fr: "Bleu Ciel" }, hex: "#0284c7" },
+      { name: { am: "ጥቁር", en: "Charcoal", ar: "فحمي", fr: "Anthracite" }, hex: "#1e293b" }
+    ]
+  },
+  {
+    id: "p7", category: "women", type: "jacket", price: 2600, sizes: ["S", "M", "L"],
+    title: { am: "ስታይል ብሌዘር", en: "Tailored Luxe Blazer", ar: "بليزر نسائي أنيق", fr: "Blazer Élégant" },
+    badge: { am: "ሴቶች", en: "Women", ar: "نساء", fr: "Femme" },
+    colors: [
+      { name: { am: "ሰማያዊ", en: "Navy Blue", ar: "أزرق كحلي", fr: "Bleu Marine" }, hex: "#1e40af" },
+      { name: { am: "ግራጫ", en: "Slate Grey", ar: "رمادي أردوازي", fr: "Gris Ardoise" }, hex: "#64748b" }
+    ]
+  },
+  {
+    id: "p8", category: "habesha", type: "habesha", price: 3200, sizes: ["M", "L", "XL"],
+    title: { am: "ባህላዊ ነጠላ እና ጋቢ", en: "Handwoven Netela Wrap", ar: "شال نتيلا منسوج يدوياً", fr: "Châle Netela Tissé" },
+    badge: { am: "ሀበሻ", en: "Habesha", ar: "حبشي", fr: "Habesha" },
+    colors: [
+      { name: { am: "ነጭ", en: "Pure Cotton", ar: "قطن نقي", fr: "Coton Pur" }, hex: "#f8fafc" },
+      { name: { am: "ሰማያዊ ጠርዝ", en: "Blue Border", ar: "حافة زرقاء", fr: "Bordure Bleue" }, hex: "#3b82f6" }
+    ]
+  }
+];
+
+let state = {
+  lang: "am",
+  theme: localStorage.getItem("ab_theme") || "dark",
+  category: "all",
+  search: "",
+  activeTab: "home",
+  paymentMethod: "telebirr",
+  selectedColors: {},
+  selectedSizes: {},
+  cart: JSON.parse(localStorage.getItem("ab_cart") || "[]"),
+  orders: JSON.parse(localStorage.getItem("ab_orders") || "[]"),
+  userEmail: localStorage.getItem("ab_user_email") || "",
+  savedEmails: JSON.parse(localStorage.getItem("ab_saved_emails") || "[]")
+};
+
+PRODUCTS.forEach(p => {
+  state.selectedColors[p.id] = 0;
+  state.selectedSizes[p.id] = p.sizes[0];
+});
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function setupPwaIcons() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+
+  const grad = ctx.createLinearGradient(0, 0, 512, 512);
+  grad.addColorStop(0, "#1d4ed8");
+  grad.addColorStop(1, "#090d16");
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.roundRect(0, 0, 512, 512, 112);
+  ctx.fill();
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 22;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.arc(256, 132, 28, Math.PI, 0, false);
+  ctx.lineTo(256, 178);
+  ctx.lineTo(116, 268);
+  ctx.quadraticCurveTo(104, 276, 112, 290);
+  ctx.lineTo(400, 290);
+  ctx.quadraticCurveTo(408, 276, 396, 268);
+  ctx.lineTo(256, 178);
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 84px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("AB", 256, 405);
+
+  const icon512 = canvas.toDataURL("image/png");
+
+  const c192 = document.createElement("canvas");
+  c192.width = 192;
+  c192.height = 192;
+  c192.getContext("2d").drawImage(canvas, 0, 0, 192, 192);
+  const icon192 = c192.toDataURL("image/png");
+
+  document.getElementById("apple-touch-icon").href = icon192;
+
+  const manifest = {
+    name: "Atelier Boutique | አቴሊየር ቡቲክ",
+    short_name: "አቴሊየር ቡቲክ",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#070b14",
+    theme_color: "#2563eb",
+    icons: [
+      { src: icon192, sizes: "192x192", type: "image/png" },
+      { src: icon512, sizes: "512x512", type: "image/png" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+  document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
+}
+
+function applyTheme() {
+  const isLight = state.theme === "light";
+  document.documentElement.classList.toggle("light", isLight);
+  document.getElementById("theme-icon-moon").style.display = isLight ? "none" : "inline";
+  document.getElementById("theme-icon-sun").style.display = isLight ? "inline" : "none";
+  document.getElementById("meta-theme-color").setAttribute("content", isLight ? "#f1f5f9" : "#070b14");
+  localStorage.setItem("ab_theme", state.theme);
+}
+
+function applyLanguage() {
+  const t = I18N[state.lang] || I18N.am;
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("ui-lang-code").textContent = state.lang.toUpperCase();
+
+  document.querySelectorAll(".lang-option").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === state.lang);
+  });
+
+  document.getElementById("ui-brand-title").textContent = t.brandTitle;
+  document.getElementById("ui-user-status").textContent = state.userEmail ? (t.signedInAs + state.userEmail) : t.guest;
+  document.getElementById("global-search").placeholder = t.searchPlaceholder;
+  document.getElementById("btn-clear-search").textContent = t.clear;
+  document.getElementById("cat-all").textContent = t.catAll;
+  document.getElementById("cat-shoes").textContent = t.catShoes;
+  document.getElementById("cat-men").textContent = t.catMen;
+  document.getElementById("cat-women").textContent = t.catWomen;
+  document.getElementById("cat-habesha").textContent = t.catHabesha;
+  document.getElementById("ui-banner-tag").textContent = t.bannerTag;
+  document.getElementById("ui-banner-title").textContent = t.bannerTitle;
+  document.getElementById("ui-banner-desc").textContent = t.bannerDesc;
+  document.getElementById("btn-banner-shoes").textContent = t.catShoes;
+  document.getElementById("ui-catalog-heading").textContent = t.catalogHeading;
+  document.getElementById("ui-search-heading").textContent = t.searchHeading;
+  document.getElementById("ui-cart-heading").textContent = t.cartHeading;
+  document.getElementById("ui-orders-heading").textContent = t.ordersHeading;
+  document.getElementById("nav-home").textContent = t.navHome;
+  document.getElementById("nav-search").textContent = t.navSearch;
+  document.getElementById("nav-cart").textContent = t.navCart;
+  document.getElementById("nav-orders").textContent = t.navOrders;
+  document.getElementById("ui-delivery-title").textContent = t.deliveryTitle;
+  document.getElementById("ui-lbl-name").textContent = t.lblName;
+  document.getElementById("ui-lbl-phone").textContent = t.lblPhone;
+  document.getElementById("ui-lbl-city").textContent = t.lblCity;
+  document.getElementById("ui-lbl-payment").textContent = t.lblPayment;
+  document.getElementById("btn-pay-now").textContent = t.payNow;
+
+  renderProducts();
+  renderCart();
+  renderOrders();
+}
+
+function renderArtwork(product, colorHex) {
+  if (product.type === "shoe") {
+    return `
+      <svg width="150" height="96" viewBox="0 0 180 110" fill="none">
+        <path d="M18 76 C18 68, 28 65, 42 58 L72 34 C78 30, 86 34, 88 42 L94 56 L154 64 C162 66, 166 72, 164 80 L18 80 Z" fill="${colorHex}" stroke="#0f172a" stroke-width="3"/>
+        <rect x="16" y="79" width="150" height="12" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+      </svg>
+    `;
+  }
+  return `
+    <svg width="132" height="112" viewBox="0 0 140 120" fill="none">
+      <path d="M44 18 L96 18 L124 44 L108 62 L94 48 L94 104 L46 104 L46 48 L32 62 L16 44 Z" fill="${colorHex}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M56 18 Q70 34 84 18" stroke="#0f172a" stroke-width="3" fill="none"/>
+    </svg>
+  `;
+}
+
+function getFilteredProducts() {
+  const q = state.search.trim().toLowerCase();
+  return PRODUCTS.filter(p => {
+    const catMatch = state.category === "all" || p.category === state.category;
+    const titleStr = Object.values(p.title).join(" ").toLowerCase();
+    const badgeStr = Object.values(p.badge).join(" ").toLowerCase();
+    const qMatch = !q || titleStr.includes(q) || badgeStr.includes(q);
+    return catMatch && qMatch;
+  });
+}
+
+function renderCardHtml(p) {
+  const t = I18N[state.lang] || I18N.am;
+  const cIdx = state.selectedColors[p.id] || 0;
+  const activeColor = p.colors[cIdx] || p.colors[0];
+  const activeSize = state.selectedSizes[p.id] || p.sizes[0];
+
+  const swatchesHtml = p.colors.map((c, idx) => `
+    <button type="button" class="swatch-btn ${idx === cIdx ? "active" : ""}" style="background:${c.hex}" onclick="selectColor('${p.id}', ${idx})" aria-label="${c.name[state.lang] || c.name.en}"></button>
+  `).join("");
+
+  const sizesHtml = p.sizes.map(sz => `
+    <button type="button" class="size-btn ${sz === activeSize ? "active" : ""}" onclick="selectSize('${p.id}', '${sz}')">${sz}</button>
+  `).join("");
+
+  return `
+    <article class="product-card">
+      <div class="product-top">
+        <span class="badge-pill">${p.badge[state.lang] || p.badge.en}</span>
+        <span class="price-label">${p.price.toLocaleString()} ETB</span>
+      </div>
+      <div class="art-stage">${renderArtwork(p, activeColor.hex)}</div>
+      <h3 class="product-title">${p.title[state.lang] || p.title.en}</h3>
+      <div class="color-row">
+        <div class="swatches">${swatchesHtml}</div>
+        <span class="color-name">${activeColor.name[state.lang] || activeColor.name.en}</span>
+      </div>
+      <div class="size-row">${sizesHtml}</div>
+      <button type="button" class="add-cart-btn" onclick="addToCart('${p.id}')">
+        <span>+ ${t.addToCart}</span>
+      </button>
+    </article>
+  `;
+}
+
+function renderProducts() {
+  const list = getFilteredProducts();
+  document.getElementById("ui-product-count").textContent = list.length;
+  document.getElementById("product-grid").innerHTML = list.map(renderCardHtml).join("");
+
+  const q = state.search.trim().toLowerCase();
+  const searchList = q
+    ? PRODUCTS.filter(p => Object.values(p.title).join(" ").toLowerCase().includes(q) || Object.values(p.badge).join(" ").toLowerCase().includes(q))
+    : PRODUCTS.slice(0, 4);
+  document.getElementById("ui-search-count").textContent = searchList.length;
+  document.getElementById("search-results-grid").innerHTML = searchList.map(renderCardHtml).join("");
+}
+
+function selectColor(productId, idx) {
+  state.selectedColors[productId] = idx;
+  renderProducts();
+}
+
+function selectSize(productId, size) {
+  state.selectedSizes[productId] = size;
+  renderProducts();
+}
+
+function addToCart(productId) {
+  const t = I18N[state.lang] || I18N.am;
+  const p = PRODUCTS.find(x => x.id === productId);
+  if (!p) return;
+  const cIdx = state.selectedColors[productId] || 0;
+  const colorObj = p.colors[cIdx] || p.colors[0];
+  const size = state.selectedSizes[productId] || p.sizes[0];
+  const title = p.title[state.lang] || p.title.en;
+  const colorName = colorObj.name[state.lang] || colorObj.name.en;
+
+  const existing = state.cart.find(item => item.id === p.id && item.colorHex === colorObj.hex && item.size === size);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    state.cart.push({
+      key: `${p.id}-${colorObj.hex}-${size}`,
+      id: p.id,
+      title,
+      price: p.price,
+      colorName,
+      colorHex: colorObj.hex,
+      size,
+      qty: 1
+    });
+  }
+  saveCart();
+  renderCart();
+  showToast(`${title} • ${t.addedToast}`);
+}
+
+function updateCartQty(index, delta) {
+  if (!state.cart[index]) return;
+  state.cart[index].qty += delta;
+  if (state.cart[index].qty <= 0) {
+    state.cart.splice(index, 1);
+  }
+  saveCart();
+  renderCart();
+}
+
+function saveCart() {
+  localStorage.setItem("ab_cart", JSON.stringify(state.cart));
+}
+
+function renderCart() {
+  const t = I18N[state.lang] || I18N.am;
+  const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+  const badge = document.getElementById("nav-cart-badge");
+  badge.textContent = totalQty;
+  badge.classList.toggle("visible", totalQty > 0);
+  document.getElementById("ui-cart-items-count").textContent = totalQty;
+
+  const container = document.getElementById("cart-items-container");
+  const checkoutPanel = document.getElementById("checkout-panel");
+
+  if (state.cart.length === 0) {
+    container.innerHTML = `<div class="card-panel" style="text-align:center;color:var(--text-muted);">${t.emptyCart}</div>`;
+    checkoutPanel.style.display = "none";
+    return;
+  }
+
+  checkoutPanel.style.display = "block";
+  container.innerHTML = state.cart.map((item, idx) => `
+    <div class="card-panel" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="font-weight:800;font-size:14px;">${item.title}</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${item.colorHex};vertical-align:middle;margin-inline-end:4px;"></span>
+          ${item.colorName} • ${item.size} • ${(item.price * item.qty).toLocaleString()} ETB
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="size-btn" onclick="updateCartQty(${idx}, -1)">-</button>
+        <span style="font-weight:800;min-width:18px;text-align:center;">${item.qty}</span>
+        <button type="button" class="size-btn" onclick="updateCartQty(${idx}, 1)">+</button>
+      </div>
+    </div>
+  `).join("");
+
+  const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const delivery = subtotal >= 5000 ? 0 : 150;
+  const grandTotal = subtotal + delivery;
+
+  document.getElementById("checkout-summary").innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>${t.subtotal}</span><strong>${subtotal.toLocaleString()} ETB</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>${t.deliveryFee}</span><strong>${delivery === 0 ? t.free : delivery.toLocaleString() + " ETB"}</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:15px;"><strong>${t.total}</strong><strong style="color:var(--accent);">${grandTotal.toLocaleString()} ETB</strong></div>
+  `;
+}
+
+function renderOrders() {
+  const t = I18N[state.lang] || I18N.am;
+  document.getElementById("ui-orders-count").textContent = state.orders.length;
+  const box = document.getElementById("orders-container");
+
+  if (state.orders.length === 0) {
+    box.innerHTML = `<div class="card-panel" style="text-align:center;color:var(--text-muted);">${t.emptyOrders}</div>`;
+    return;
+  }
+
+  box.innerHTML = state.orders.map((ord, idx) => `
+    <div class="card-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="font-size:14px;">${ord.ref}</strong>
+        <span class="badge-pill">${ord.status}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+        ${ord.date} • ${ord.paymentLabel} • <strong>${ord.total.toLocaleString()} ETB</strong>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="size-btn" style="flex:1;" onclick="reorderPast(${idx})">${t.reorder}</button>
+        ${ord.status !== "Cancelled" ? `<button type="button" class="size-btn" style="flex:1;color:var(--danger);" onclick="cancelPastOrder(${idx})">${t.cancelOrder}</button>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+function cancelPastOrder(idx) {
+  if (!state.orders[idx]) return;
+  state.orders[idx].status = "Cancelled";
+  localStorage.setItem("ab_orders", JSON.stringify(state.orders));
+  renderOrders();
+}
+
+function reorderPast(idx) {
+  const ord = state.orders[idx];
+  if (!ord || !Array.isArray(ord.items)) return;
+  ord.items.forEach(it => state.cart.push({ ...it }));
+  saveCart();
+  renderCart();
+  setTab("cart");
+  showToast(I18N[state.lang].addedToast);
+}
+
+function setTab(tab) {
+  state.activeTab = tab;
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+  document.querySelectorAll(".view-section").forEach(sec => {
+    sec.classList.toggle("active", sec.id === `view-${tab}`);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openGoogleModal() {
+  const listEl = document.getElementById("saved-emails-list");
+  if (state.savedEmails.length > 0) {
+    listEl.innerHTML = state.savedEmails.map(em => `
+      <button type="button" class="saved-email-chip" onclick="selectSavedEmail('${em.replace(/'/g, "\\'")}')">
+        <span style="font-weight:700;font-size:13px;">${em}</span>
+        <span style="font-size:11px;color:var(--accent);font-weight:700;">ምረጥ</span>
+      </button>
+    `).join("");
+  } else {
+    listEl.innerHTML = "";
+  }
+  document.getElementById("google-email-input").value = state.userEmail || "";
+  document.getElementById("google-modal").classList.add("open");
+}
+
+function selectSavedEmail(email) {
+  state.userEmail = email;
+  localStorage.setItem("ab_user_email", email);
+  document.getElementById("google-modal").classList.remove("open");
+  applyLanguage();
+  showToast(email);
+}
+
+function updateSuggestions() {
+  const q = state.search.trim().toLowerCase();
+  const box = document.getElementById("search-suggestions");
+  document.getElementById("btn-clear-search").classList.toggle("visible", q.length > 0);
+  if (!q) {
+    box.classList.remove("open");
+    return;
+  }
+  const matches = PRODUCTS.filter(p => (p.title[state.lang] || p.title.en).toLowerCase().includes(q) || p.title.en.toLowerCase().includes(q)).slice(0, 4);
+  if (!matches.length) {
+    box.classList.remove("open");
+    return;
+  }
+  box.innerHTML = matches.map(m => `
+    <button type="button" class="suggestion-item" onclick="pickSuggestion('${(m.title[state.lang] || m.title.en).replace(/'/g, "\\'")}')">
+      <span>${m.title[state.lang] || m.title.en}</span>
+      <span style="color:var(--accent);font-weight:700;">${m.price.toLocaleString()} ETB</span>
+    </button>
+  `).join("");
+  box.classList.add("open");
+}
+
+function pickSuggestion(val) {
+  state.search = val;
+  document.getElementById("global-search").value = val;
+  document.getElementById("search-suggestions").classList.remove("open");
+  document.getElementById("btn-clear-search").classList.add("visible");
+  renderProducts();
+}
+
+document.getElementById("btn-lang-toggle").addEventListener("click", (e) => {
+  e.stopPropagation();
+  document.getElementById("lang-menu").classList.toggle("open");
+});
+
+document.addEventListener("click", () => {
+  document.getElementById("lang-menu").classList.remove("open");
+  document.getElementById("search-suggestions").classList.remove("open");
+});
+
+document.querySelectorAll(".lang-option").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.lang = btn.dataset.lang;
+    applyLanguage();
+  });
+});
+
+document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyTheme();
+});
+
+document.getElementById("btn-auth-open").addEventListener("click", openGoogleModal);
+
+document.getElementById("btn-confirm-google-email").addEventListener("click", () => {
+  const val = document.getElementById("google-email-input").value.trim();
+  if (!val || !val.includes("@")) {
+    showToast("Valid email required");
+    return;
+  }
+  if (!state.savedEmails.includes(val)) {
+    state.savedEmails.unshift(val);
+    localStorage.setItem("ab_saved_emails", JSON.stringify(state.savedEmails.slice(0, 6)));
+  }
+  selectSavedEmail(val);
+});
+
+document.getElementById("btn-close-google-modal").addEventListener("click", () => {
+  document.getElementById("google-modal").classList.remove("open");
+});
+
+document.getElementById("global-search").addEventListener("input", (e) => {
+  state.search = e.target.value;
+  updateSuggestions();
+  renderProducts();
+});
+
+document.getElementById("btn-clear-search").addEventListener("click", () => {
+  state.search = "";
+  document.getElementById("global-search").value = "";
+  document.getElementById("btn-clear-search").classList.remove("visible");
+  document.getElementById("search-suggestions").classList.remove("open");
+  renderProducts();
+});
+
+document.querySelectorAll(".cat-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    state.category = chip.dataset.cat;
+    document.querySelectorAll(".cat-chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderProducts();
+  });
+});
+
+document.getElementById("btn-banner-shoes").addEventListener("click", () => {
+  state.category = "shoes";
+  document.querySelectorAll(".cat-chip").forEach(c => c.classList.toggle("active", c.dataset.cat === "shoes"));
+  renderProducts();
+});
+
+document.querySelectorAll(".pay-card").forEach(card => {
+  card.addEventListener("click", () => {
+    state.paymentMethod = card.dataset.pay;
+    document.querySelectorAll(".pay-card").forEach(c => c.classList.toggle("active", c === card));
+    document.getElementById("cbe-transfer-box").classList.toggle("open", state.paymentMethod === "cbetransfer");
+  });
+});
+
+document.getElementById("btn-copy-cbe").addEventListener("click", () => {
+  const acc = document.getElementById("cbe-acc-num").textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(acc).catch(() => {});
+  }
+  showToast("CBE Account Copied");
+});
+
+document.getElementById("btn-pay-now").addEventListener("click", () => {
+  const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const delivery = subtotal >= 5000 ? 0 : 150;
+  const total = subtotal + delivery;
+  const payLabel = document.querySelector(`.pay-card[data-pay="${state.paymentMethod}"] .pay-name`).textContent;
+
+  document.getElementById("pay-step-pin").style.display = "block";
+  document.getElementById("pay-step-receipt").style.display = "none";
+  document.getElementById("pay-modal-summary").textContent = `${payLabel} • ${total.toLocaleString()} ETB`;
+  document.getElementById("pin-input-wrap").style.display = state.paymentMethod === "cod" ? "none" : "block";
+  document.getElementById("pay-pin-input").value = "";
+  document.getElementById("pay-modal").classList.add("open");
+});
+
+document.getElementById("btn-cancel-pay-modal").addEventListener("click", () => {
+  document.getElementById("pay-modal").classList.remove("open");
+});
+
+document.getElementById("btn-submit-payment").addEventListener("click", () => {
+  const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const delivery = subtotal >= 5000 ? 0 : 150;
+  const total = subtotal + delivery;
+  const payLabel = document.querySelector(`.pay-card[data-pay="${state.paymentMethod}"] .pay-name`).textContent;
+  const ref = "AB-" + Math.floor(100000 + Math.random() * 900000);
+  const dateStr = new Date().toLocaleDateString();
+
+  const orderObj = {
+    ref,
+    date: dateStr,
+    paymentLabel: payLabel,
+    total,
+    status: "Confirmed",
+    items: [...state.cart]
+  };
+
+  state.orders.unshift(orderObj);
+  localStorage.setItem("ab_orders", JSON.stringify(state.orders));
+  state.cart = [];
+  saveCart();
+  renderCart();
+  renderOrders();
+
+  document.getElementById("pay-step-pin").style.display = "none";
+  document.getElementById("pay-step-receipt").style.display = "block";
+  document.getElementById("receipt-details").innerHTML = `
+    <div><strong>Ref:</strong> ${ref}</div>
+    <div><strong>Method:</strong> ${payLabel}</div>
+    <div><strong>Total:</strong> ${total.toLocaleString()} ETB</div>
+  `;
+});
+
+document.getElementById("btn-view-orders-now").addEventListener("click", () => {
+  document.getElementById("pay-modal").classList.remove("open");
+  setTab("orders");
+});
+
+setupPwaIcons();
+applyTheme();
+applyLanguage();
+renderCart();
+renderOrders();
+</script>
+</body>
+</html>
