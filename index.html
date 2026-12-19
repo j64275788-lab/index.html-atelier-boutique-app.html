@@ -179,6 +179,100 @@
     color: #fff;
   }
 
+  .email-picker-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .email-picker-divider::before,
+  .email-picker-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .btn-email-chooser {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: border-color 0.16s ease, background 0.16s ease;
+    touch-action: manipulation;
+  }
+
+  .btn-email-chooser:hover,
+  .btn-email-chooser:active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .google-g-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #2563eb;
+    flex-shrink: 0;
+  }
+
+  .email-chooser-item {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    text-align: start;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+
+  .email-chooser-item.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .email-chooser-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
   /* ===== 3. APP SHELL WITH FIXED HEADER ===== */
   .app-shell {
     max-width: 540px;
@@ -1822,6 +1916,145 @@
   }
 
 
+
+  .variant-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .btn-add-variant {
+    width: 100%;
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn-remove-variant {
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    border-radius: 10px;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .size-picker-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .np-size-chip {
+    min-width: 44px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .np-size-chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+  .custom-size-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+
+  /* ===== RESPONSIVE: PC, TABLET & ALL PHONES ===== */
+  .app-shell {
+    width: 100%;
+    max-width: 1180px;
+  }
+
+  .glass-header {
+    max-width: 1180px;
+  }
+
+  @media (min-width: 700px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .scroll-body {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    .floating-nav {
+      max-width: 520px;
+    }
+    .detail-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+    .detail-sheet {
+      max-width: 580px;
+      border-radius: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .banner-card {
+      padding: 24px 28px;
+    }
+    .banner-title {
+      font-size: 24px;
+    }
+    .art-stage {
+      max-height: 360px;
+    }
+    .art-stage img.product-photo {
+      max-height: 360px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .glass-header {
+      padding: 10px 12px;
+    }
+    .brand-title {
+      font-size: 14px;
+    }
+    .icon-btn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 7px;
+      font-size: 11px;
+    }
+    .payment-grid {
+      grid-template-columns: 1fr;
+    }
+    .detail-specs-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1870,13 +2103,26 @@
       <input type="email" class="field-input" id="gate-email" placeholder="example@gmail.com" autocomplete="email" />
     </div>
 
+    <div class="field-group">
+      <label>Password *</label>
+      <input type="password" class="field-input" id="gate-password" placeholder="At least 4 characters" autocomplete="current-password" />
+    </div>
+
     <p id="gate-error" style="color:var(--danger);font-size:12px;font-weight:700;margin:0 0 10px;display:none;">
-      Please enter a valid email address first!
+      Please enter a valid email and password (min 4 chars)!
     </p>
 
-    <button type="button" class="btn-primary" id="btn-gate-continue">Continue with Email</button>
+    <button type="button" class="btn-primary" id="btn-gate-continue">Continue</button>
+
+    <div class="email-picker-divider">or</div>
+
+    <button type="button" class="btn-email-chooser" id="btn-open-email-chooser">
+      <span class="google-g-badge">@</span>
+      <span>Email (Choose Account)</span>
+    </button>
+
     <p style="font-size:11px;color:var(--text-muted);text-align:center;margin:12px 0 0;">
-      An email address is required to enter the app.
+      Tap <strong>Email</strong> to pick a saved account and enter with one tap.
     </p>
   </div>
 </div>
@@ -2211,6 +2457,32 @@
   </div>
 </div>
 
+<!-- EMAIL ACCOUNT CHOOSER MODAL -->
+<div class="modal-backdrop" id="email-chooser-modal" style="z-index:180;">
+  <div class="modal-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <h3 style="margin:0;font-size:17px;font-weight:800;">Choose an Email</h3>
+      <button type="button" class="detail-close-btn" id="btn-close-email-chooser">×</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:12px;color:var(--text-muted);">
+      Browser files cannot read Android's Google accounts directly, so accounts you add below stay saved for one-tap sign in.
+    </p>
+
+    <div id="email-chooser-list"></div>
+
+    <div id="email-chooser-new-wrap" style="margin:10px 0 12px;">
+      <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:5px;">Or add another email</div>
+      <div style="display:flex;gap:6px;">
+        <input type="email" class="field-input" id="email-chooser-custom-input" placeholder="name@gmail.com" style="padding:9px 11px;font-size:13px;" autocomplete="email" />
+        <button type="button" class="copy-btn" id="btn-email-chooser-add" style="padding:0 12px;border-radius:12px;">Add</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" id="btn-email-chooser-continue" disabled style="opacity:0.55;">Continue</button>
+    <button type="button" class="btn-secondary" id="btn-email-chooser-cancel">Cancel</button>
+  </div>
+</div>
+
 <!-- PAYMENT PIN & RECEIPT MODAL -->
 <div class="modal-backdrop" id="pay-modal">
   <div class="modal-card">
@@ -2271,12 +2543,24 @@
       <input type="number" class="field-input" id="np-price" value="2400" min="1" />
     </div>
     <div class="field-group">
-      <label id="ui-lbl-prod-variants">Colors & Images (up to 3 colors — each can have its own photo)</label>
+      <div class="variant-header-row">
+        <label id="ui-lbl-prod-variants" style="margin:0;">Colors & Images (add as many as you have)</label>
+        <span class="section-count" id="np-variant-count">1</span>
+      </div>
       <div class="variant-list" id="np-variants-container"></div>
+      <button type="button" class="btn-add-variant" id="btn-add-variant">+ Add Another Color</button>
     </div>
     <div class="field-group">
-      <label id="ui-lbl-prod-sizes">Sizes (comma separated)</label>
-      <input type="text" class="field-input" id="np-sizes" value="S, M, L, XL" />
+      <div class="variant-header-row">
+        <label id="ui-lbl-prod-sizes" style="margin:0;">Sizes (tap only what you have)</label>
+        <span class="section-count" id="np-size-mode-lbl">Clothing</span>
+      </div>
+      <div class="size-picker-grid" id="np-size-chips"></div>
+      <div class="custom-size-row">
+        <input type="text" class="field-input" id="np-custom-size-input" placeholder="Add custom size / number (e.g. 46 or 3XL)" style="padding:8px 11px;font-size:12px;" />
+        <button type="button" class="copy-btn" id="btn-add-custom-size" style="padding:0 14px;border-radius:12px;">+ Add</button>
+      </div>
+      <input type="hidden" id="np-sizes" value="S, M" />
     </div>
     <button type="button" class="btn-primary" id="btn-save-product">Save to Catalog</button>
     <button type="button" class="btn-secondary" id="btn-cancel-add-product">Cancel</button>
@@ -2797,6 +3081,7 @@ let state = {
   orders: safeReadJson("ab_orders", []),
   userEmail: localStorage.getItem("ab_user_email") || "",
   savedEmails: safeReadJson("ab_saved_emails", []),
+  accounts: safeReadJson("ab_accounts", {}),
   profile: safeReadJson("ab_profile", { name: "", phone: "", address: "", photo: "" }),
   notifications: localStorage.getItem("ab_notifs") !== "false"
 };
@@ -3171,41 +3456,124 @@ function setTab(tab) {
   if (scroller) scroller.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function openAuthGate() {
+function getAuthMode() {
+  const activeTab = document.querySelector(".auth-tab.active");
+  return activeTab?.dataset.mode || "login";
+}
+
+function openAuthGate(prefillEmail = "") {
   const listEl = document.getElementById("gate-saved-emails");
-  if (state.savedEmails.length > 0) {
-    listEl.innerHTML = state.savedEmails.map(em => `
-      <button type="button" class="saved-email-chip" data-action="pick-saved-email" data-email="${em}">
-        <span style="font-weight:700;font-size:13px;">${em}</span>
-        <span style="font-size:11px;color:var(--accent);font-weight:700;">Select</span>
-      </button>
-    `).join("");
+  const emails = Object.keys(state.accounts || {}).length
+    ? Object.keys(state.accounts)
+    : (state.savedEmails || []);
+
+  if (emails.length > 0) {
+    listEl.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:11px;font-weight:700;color:var(--text-muted);">Saved accounts on this device</span>
+        <button type="button" id="btn-auth-new-account" style="border:0;background:transparent;color:var(--accent);font-size:11px;font-weight:800;cursor:pointer;padding:2px 4px;">+ New Email</button>
+      </div>
+      ${emails.slice(0, 6).map(em => {
+        const isActive = state.userEmail === em;
+        return `
+        <button type="button" class="saved-email-chip" data-action="pick-saved-email" data-email="${em}" style="${isActive ? 'border-color:var(--accent);background:var(--accent-soft);' : ''}">
+          <span style="font-weight:700;font-size:13px;">${em}${isActive ? ' <small style="color:var(--accent);">(Active)</small>' : ''}</span>
+          <span style="font-size:11px;color:var(--accent);font-weight:700;">Use</span>
+        </button>`;
+      }).join("")}
+    `;
+    const newAccBtn = document.getElementById("btn-auth-new-account");
+    if (newAccBtn) {
+      newAccBtn.addEventListener("click", () => {
+        document.querySelectorAll(".auth-tab").forEach(b => b.classList.remove("active"));
+        const signupTab = document.getElementById("tab-signup");
+        if (signupTab) signupTab.classList.add("active");
+        const nameWrap = document.getElementById("gate-name-wrap");
+        if (nameWrap) nameWrap.style.display = "block";
+        const emailInp = document.getElementById("gate-email");
+        const passInp = document.getElementById("gate-password");
+        const nameInp = document.getElementById("gate-name");
+        if (emailInp) { emailInp.value = ""; emailInp.focus(); }
+        if (passInp) passInp.value = "";
+        if (nameInp) nameInp.value = "";
+        showToast("Enter a new email & password");
+      });
+    }
   } else {
     listEl.innerHTML = "";
   }
-  document.getElementById("gate-email").value = state.userEmail || "";
-  document.getElementById("gate-error").style.display = "none";
+
+  const emailInp = document.getElementById("gate-email");
+  const passInp = document.getElementById("gate-password");
+  const errEl = document.getElementById("gate-error");
+  const targetEmail = prefillEmail || state.userEmail || "";
+  if (emailInp) emailInp.value = targetEmail;
+  if (passInp) {
+    const acc = state.accounts?.[targetEmail];
+    passInp.value = acc?.password || "";
+  }
+  if (errEl) errEl.style.display = "none";
   document.getElementById("auth-gate").classList.add("open");
 }
 
-function completeLogin(email) {
-  const clean = (email || "").trim();
-  const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean);
-  if (!isValid) {
-    document.getElementById("gate-error").style.display = "block";
-    showToast("Please enter a valid email address!");
+function completeLogin(email, password) {
+  const clean = (email || "").trim().toLowerCase();
+  const pass = (password || "").trim();
+  const mode = getAuthMode();
+  const errEl = document.getElementById("gate-error");
+
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean);
+  if (!isValidEmail || pass.length < 4) {
+    if (errEl) {
+      errEl.textContent = "Please enter a valid email and password (min 4 chars)!";
+      errEl.style.display = "block";
+    }
+    showToast("Valid email & password required");
     return;
   }
+
+  const existingAcc = state.accounts?.[clean];
+  if (mode === "signup" && existingAcc) {
+    if (errEl) {
+      errEl.textContent = "This email already has an account. Switch to Login or use a different email.";
+      errEl.style.display = "block";
+    }
+    showToast("Email already registered");
+    return;
+  }
+  if (mode === "login" && existingAcc && existingAcc.password && existingAcc.password !== pass) {
+    if (errEl) {
+      errEl.textContent = "Incorrect password for this account.";
+      errEl.style.display = "block";
+    }
+    showToast("Incorrect password");
+    return;
+  }
+
+  const nameInp = (document.getElementById("gate-name")?.value || "").trim();
+  const resolvedName = nameInp || existingAcc?.name || "";
+  state.accounts[clean] = {
+    name: resolvedName,
+    password: pass
+  };
+  localStorage.setItem("ab_accounts", JSON.stringify(state.accounts));
+
+  if (resolvedName) {
+    state.profile = { ...(state.profile || {}), name: resolvedName };
+    localStorage.setItem("ab_profile", JSON.stringify(state.profile));
+  }
+
   state.userEmail = clean;
   localStorage.setItem("ab_user_email", clean);
   if (!state.savedEmails.includes(clean)) {
     state.savedEmails.unshift(clean);
     localStorage.setItem("ab_saved_emails", JSON.stringify(state.savedEmails.slice(0, 6)));
   }
-  document.getElementById("gate-error").style.display = "none";
+
+  if (errEl) errEl.style.display = "none";
   document.getElementById("auth-gate").classList.remove("open");
   applyLanguage();
-  showToast(clean);
+  showToast("Signed in: " + clean);
 }
 
 /* ===== BULLETPROOF GLOBAL EVENT DELEGATION ===== */
@@ -3294,7 +3662,12 @@ document.addEventListener("click", (e) => {
     if (navigator.clipboard && val) navigator.clipboard.writeText(val).catch(() => {});
     showToast(t.copiedToast + val);
   } else if (action === "pick-saved-email") {
-    completeLogin(actBtn.dataset.email);
+    const em = actBtn.dataset.email || "";
+    const emailInp = document.getElementById("gate-email");
+    const passInp = document.getElementById("gate-password");
+    if (emailInp) emailInp.value = em;
+    if (passInp) passInp.value = state.accounts?.[em]?.password || "";
+    showToast("Account selected — tap Continue");
   } else if (action === "reorder") {
     const ord = state.orders[Number(actBtn.dataset.idx)];
     if (ord && Array.isArray(ord.items)) {
@@ -3329,17 +3702,16 @@ document.addEventListener("click", (e) => {
     selectedNpType = p.type || "jacket";
     syncChipGroup("#np-category-chips", "data-np-cat", selectedNpCategory);
     syncChipGroup("#np-type-chips", "data-np-type", selectedNpType);
+    const rawEditSizes = (p.sizes && p.sizes.length ? p.sizes.map(s => String(s).trim().toUpperCase()) : []).filter(isValidSizeForMode);
+    selectedNpSizes = rawEditSizes.length ? rawEditSizes : (isShoeMode() ? ["40", "41", "42"] : ["S", "M", "L"]);
+    renderNpSizeChips();
     draftVariants = (p.colors && p.colors.length ? p.colors : [{ hex: "#2563eb", name: { en: "Cobalt" }, image: "" }])
-      .slice(0, 3)
       .map(c => ({
         hex: c.hex || "#2563eb",
         label: c.name?.en || "Color",
         image: c.image || "",
         openHex: false
       }));
-    while (draftVariants.length < 3) {
-      draftVariants.push({ hex: "#0f172a", label: "Color " + (draftVariants.length + 1), image: "", openHex: false });
-    }
     renderDraftVariants();
     document.getElementById("add-product-modal").classList.add("open");
   } else if (action === "delete-product") {
@@ -3383,8 +3755,142 @@ document.getElementById("btn-theme-toggle").addEventListener("click", () => {
 
 document.getElementById("btn-auth-open").addEventListener("click", openAuthGate);
 
+let chosenDeviceEmail = "";
+
+function getDeviceEmailList() {
+  const fromAccounts = Object.keys(state.accounts || {});
+  const fromSaved = Array.isArray(state.savedEmails) ? state.savedEmails : [];
+  const merged = [...new Set([...fromAccounts, ...fromSaved])].filter(Boolean);
+  if (merged.length === 0 && state.userEmail) {
+    merged.push(state.userEmail);
+  }
+  return merged;
+}
+
+function renderEmailChooserList() {
+  const listEl = document.getElementById("email-chooser-list");
+  const contBtn = document.getElementById("btn-email-chooser-continue");
+  if (!listEl || !contBtn) return;
+
+  const emails = getDeviceEmailList();
+  if (emails.length === 0) {
+    listEl.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:10px 0 6px;text-align:center;">No saved emails yet. Type your email below and tap <strong>Add</strong>.</div>`;
+  } else {
+    listEl.innerHTML = emails.map(em => {
+      const initial = (em[0] || "E").toUpperCase();
+      const isSelected = chosenDeviceEmail === em;
+      const isActive = state.userEmail === em;
+      return `
+        <button type="button" class="email-chooser-item ${isSelected ? "selected" : ""}" data-chooser-email="${em}">
+          <span class="email-chooser-avatar">${initial}</span>
+          <span style="flex:1;min-width:0;">
+            <span style="display:block;font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${em}</span>
+            <span style="font-size:11px;color:var(--text-muted);">${isActive ? "Active account" : "Saved on this device"}</span>
+          </span>
+          <span style="font-size:14px;font-weight:800;color:var(--accent);">${isSelected ? "✓" : ""}</span>
+        </button>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll("[data-chooser-email]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        chosenDeviceEmail = btn.getAttribute("data-chooser-email") || "";
+        renderEmailChooserList();
+      });
+    });
+  }
+
+  const removeBtnHtml = emails.length > 0
+    ? `<div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><button type="button" id="btn-email-chooser-clear-others" style="border:0;background:transparent;color:var(--text-muted);font-size:11px;font-weight:700;cursor:pointer;padding:0;">Clear saved list</button></div>`
+    : "";
+  if (emails.length > 0 && !document.getElementById("btn-email-chooser-clear-others")) {
+    listEl.insertAdjacentHTML("afterbegin", removeBtnHtml);
+    document.getElementById("btn-email-chooser-clear-others")?.addEventListener("click", () => {
+      state.savedEmails = state.userEmail ? [state.userEmail] : [];
+      localStorage.setItem("ab_saved_emails", JSON.stringify(state.savedEmails));
+      chosenDeviceEmail = state.userEmail || "";
+      renderEmailChooserList();
+      showToast("Saved list reset");
+    });
+  }
+  contBtn.disabled = !chosenDeviceEmail;
+  contBtn.style.opacity = chosenDeviceEmail ? "1" : "0.55";
+  contBtn.textContent = chosenDeviceEmail ? `Continue as ${chosenDeviceEmail.split("@")[0]}` : "Continue";
+}
+
+function quickSignInWithEmail(email) {
+  const clean = (email || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+    showToast("Please select a valid email");
+    return;
+  }
+  const existing = state.accounts?.[clean] || {};
+  state.accounts[clean] = {
+    name: existing.name || clean.split("@")[0],
+    password: existing.password || "device-oauth"
+  };
+  localStorage.setItem("ab_accounts", JSON.stringify(state.accounts));
+
+  state.userEmail = clean;
+  localStorage.setItem("ab_user_email", clean);
+  if (!state.savedEmails.includes(clean)) {
+    state.savedEmails.unshift(clean);
+    localStorage.setItem("ab_saved_emails", JSON.stringify(state.savedEmails.slice(0, 8)));
+  }
+
+  document.getElementById("email-chooser-modal").classList.remove("open");
+  document.getElementById("auth-gate").classList.remove("open");
+  applyLanguage();
+  showToast("Signed in: " + clean);
+}
+
+const openChooserBtn = document.getElementById("btn-open-email-chooser");
+if (openChooserBtn) {
+  openChooserBtn.addEventListener("click", () => {
+    const emails = getDeviceEmailList();
+    chosenDeviceEmail = state.userEmail || emails[0] || "";
+    const customInp = document.getElementById("email-chooser-custom-input");
+    if (customInp) customInp.value = "";
+    renderEmailChooserList();
+    document.getElementById("email-chooser-modal").classList.add("open");
+  });
+}
+
+document.getElementById("btn-close-email-chooser")?.addEventListener("click", () => {
+  document.getElementById("email-chooser-modal").classList.remove("open");
+});
+
+document.getElementById("btn-email-chooser-cancel")?.addEventListener("click", () => {
+  document.getElementById("email-chooser-modal").classList.remove("open");
+});
+
+document.getElementById("btn-email-chooser-add")?.addEventListener("click", () => {
+  const inp = document.getElementById("email-chooser-custom-input");
+  const clean = (inp?.value || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+    showToast("Enter a valid email address");
+    return;
+  }
+  if (!state.savedEmails.includes(clean)) {
+    state.savedEmails.unshift(clean);
+    localStorage.setItem("ab_saved_emails", JSON.stringify(state.savedEmails.slice(0, 8)));
+  }
+  chosenDeviceEmail = clean;
+  if (inp) inp.value = "";
+  renderEmailChooserList();
+  showToast("Email added — tap Continue");
+});
+
+document.getElementById("btn-email-chooser-continue")?.addEventListener("click", () => {
+  if (!chosenDeviceEmail) return;
+  quickSignInWithEmail(chosenDeviceEmail);
+});
+
 document.getElementById("btn-gate-continue").addEventListener("click", () => {
-  completeLogin(document.getElementById("gate-email").value);
+  completeLogin(
+    document.getElementById("gate-email").value,
+    document.getElementById("gate-password").value
+  );
 });
 
 document.getElementById("btn-banner-shoes").addEventListener("click", () => {
@@ -3505,12 +4011,66 @@ const MODERN_SWATCHES = [
 let editingProductId = null;
 let selectedNpCategory = "men";
 let selectedNpType = "jacket";
+let selectedNpSizes = ["S", "M", "L", "XL"];
+const CLOTHING_SIZE_PRESETS = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL"];
+const SHOE_SIZE_PRESETS = ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"];
 
 let draftVariants = [
-  { hex: "#ef4444", label: "Crimson", image: "", openHex: false },
-  { hex: "#2563eb", label: "Cobalt", image: "", openHex: false },
   { hex: "#0f172a", label: "Obsidian", image: "", openHex: false }
 ];
+
+function isShoeMode() {
+  return selectedNpCategory === "shoes" || selectedNpType === "shoe";
+}
+
+function getSizePresets() {
+  const base = isShoeMode() ? [...SHOE_SIZE_PRESETS] : [...CLOTHING_SIZE_PRESETS];
+  // Include any custom selected sizes not in base
+  selectedNpSizes.forEach(s => {
+    if (!base.includes(s)) base.push(s);
+  });
+  return base;
+}
+
+function renderNpSizeChips() {
+  const grid = document.getElementById("np-size-chips");
+  const modeLbl = document.getElementById("np-size-mode-lbl");
+  const hidden = document.getElementById("np-sizes");
+  if (!grid) return;
+
+  if (modeLbl) modeLbl.textContent = isShoeMode() ? "Shoes (Numbers)" : "Clothing (Select)";
+  const customRow = document.querySelector(".custom-size-row");
+  if (customRow) {
+    customRow.style.display = isShoeMode() ? "flex" : "none";
+  }
+  const customInp = document.getElementById("np-custom-size-input");
+  if (customInp && isShoeMode()) {
+    customInp.placeholder = "Add shoe number (e.g. 46)";
+    customInp.setAttribute("inputmode", "numeric");
+  }
+  const presets = getSizePresets();
+  grid.innerHTML = presets.map(sz => `
+    <button type="button" class="np-size-chip ${selectedNpSizes.includes(sz) ? "active" : ""}" data-np-sz="${sz}">${sz}</button>
+  `).join("");
+
+  if (hidden) hidden.value = selectedNpSizes.join(", ");
+
+  grid.querySelectorAll(".np-size-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sz = btn.getAttribute("data-np-sz");
+      if (selectedNpSizes.includes(sz)) {
+        if (selectedNpSizes.length <= 1) {
+          showToast("At least 1 size is required");
+          return;
+        }
+        selectedNpSizes = selectedNpSizes.filter(x => x !== sz);
+      } else {
+        selectedNpSizes.push(sz);
+      }
+      renderNpSizeChips();
+    });
+  });
+}
 
 function syncChipGroup(selector, attr, activeVal) {
   document.querySelectorAll(`${selector} .chip-option`).forEach(btn => {
@@ -3521,17 +4081,73 @@ function syncChipGroup(selector, attr, activeVal) {
 document.addEventListener("click", (e) => {
   const catChip = e.target.closest("[data-np-cat]");
   if (catChip) {
+    const wasShoe = isShoeMode();
     selectedNpCategory = catChip.getAttribute("data-np-cat");
     syncChipGroup("#np-category-chips", "data-np-cat", selectedNpCategory);
+    if (selectedNpCategory === "shoes" && selectedNpType !== "shoe") {
+      selectedNpType = "shoe";
+      syncChipGroup("#np-type-chips", "data-np-type", selectedNpType);
+    }
+    const nowShoe = isShoeMode();
+    if (wasShoe !== nowShoe) {
+      selectedNpSizes = nowShoe ? ["40", "41", "42"] : ["S", "M", "L"];
+    }
+    renderNpSizeChips();
     return;
   }
   const typeChip = e.target.closest("[data-np-type]");
   if (typeChip) {
+    const wasShoe = isShoeMode();
     selectedNpType = typeChip.getAttribute("data-np-type");
     syncChipGroup("#np-type-chips", "data-np-type", selectedNpType);
+    const nowShoe = isShoeMode();
+    if (wasShoe !== nowShoe) {
+      selectedNpSizes = nowShoe ? ["40", "41", "42"] : ["S", "M", "L"];
+    }
+    renderNpSizeChips();
     return;
   }
 });
+
+const ALLOWED_CLOTHING_SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "2XL", "3XL", "4XL", "5XL"];
+
+function isValidSizeForMode(val) {
+  if (isShoeMode()) {
+    // Only numeric shoe sizes allowed (e.g. 34 - 50, optionally .5)
+    if (!/^\d{2}(\.5)?$/.test(val)) return false;
+    const num = Number(val);
+    return num >= 20 && num <= 55;
+  } else {
+    // Clothing: strictly letters / clothing sizes only (no plain numbers like 40, 42)
+    return /^[A-Z]+$/.test(val) || /^(2XL|3XL|4XL|5XL)$/.test(val);
+  }
+}
+
+const addCustomSizeBtn = document.getElementById("btn-add-custom-size");
+if (addCustomSizeBtn) {
+  addCustomSizeBtn.addEventListener("click", () => {
+    if (!isShoeMode()) return;
+    const inp = document.getElementById("np-custom-size-input");
+    const val = (inp?.value || "").trim().toUpperCase();
+    if (!val) return;
+    if (!isValidSizeForMode(val)) {
+      showToast("ለጫማ ቁጥር ብቻ ያስገቡ (ለምሳሌ 40, 42, 46)");
+      return;
+    }
+    if (!selectedNpSizes.includes(val)) selectedNpSizes.push(val);
+    inp.value = "";
+    renderNpSizeChips();
+  });
+}
+
+const addVariantBtn = document.getElementById("btn-add-variant");
+if (addVariantBtn) {
+  addVariantBtn.addEventListener("click", () => {
+    const nextColor = MODERN_SWATCHES[draftVariants.length % MODERN_SWATCHES.length];
+    draftVariants.push({ hex: nextColor.hex, label: nextColor.name, image: "", openHex: false });
+    renderDraftVariants();
+  });
+}
 
 function compressImageFile(file, callback) {
   const reader = new FileReader();
@@ -3556,6 +4172,8 @@ function compressImageFile(file, callback) {
 
 function renderDraftVariants() {
   const container = document.getElementById("np-variants-container");
+  const cntEl = document.getElementById("np-variant-count");
+  if (cntEl) cntEl.textContent = draftVariants.length;
   if (!container) return;
   container.innerHTML = draftVariants.map((v, idx) => {
     const dotsHtml = MODERN_SWATCHES.map(sw => `
@@ -3584,7 +4202,10 @@ function renderDraftVariants() {
               <button type="button" class="hex-trigger-btn np-hex-toggle" data-v-idx="${idx}">${v.hex.toUpperCase()}</button>
             </div>
           </div>
-          ${v.image ? `<button type="button" class="clear-btn visible np-v-clear" data-v-idx="${idx}">×</button>` : `<span></span>`}
+          <div style="display:flex;flex-direction:column;gap:4px;align-items:center;">
+            ${draftVariants.length > 1 ? `<button type="button" class="btn-remove-variant np-v-remove" data-v-idx="${idx}" title="Remove color">×</button>` : ``}
+            ${v.image ? `<button type="button" class="clear-btn visible np-v-clear" data-v-idx="${idx}" title="Clear photo" style="padding:3px 7px;font-size:10px;">Img×</button>` : ``}
+          </div>
         </div>
         <div class="palette-strip">${dotsHtml}</div>
         <div class="custom-hex-panel ${v.openHex ? "open" : ""}">
@@ -3660,6 +4281,14 @@ function renderDraftVariants() {
       renderDraftVariants();
     });
   });
+  container.querySelectorAll(".np-v-remove").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const idx = Number(e.currentTarget.dataset.vIdx);
+      if (draftVariants.length <= 1) return;
+      draftVariants.splice(idx, 1);
+      renderDraftVariants();
+    });
+  });
 }
 
 document.getElementById("btn-open-add-product").addEventListener("click", () => {
@@ -3669,14 +4298,13 @@ document.getElementById("btn-open-add-product").addEventListener("click", () => 
   document.getElementById("np-title-en").value = "";
   document.getElementById("np-title-am").value = "";
   document.getElementById("np-price").value = "2400";
-  document.getElementById("np-sizes").value = "S, M, L, XL";
   selectedNpCategory = "men";
   selectedNpType = "jacket";
+  selectedNpSizes = ["S", "M", "L"];
   syncChipGroup("#np-category-chips", "data-np-cat", selectedNpCategory);
   syncChipGroup("#np-type-chips", "data-np-type", selectedNpType);
+  renderNpSizeChips();
   draftVariants = [
-    { hex: "#ef4444", label: "Crimson", image: "", openHex: false },
-    { hex: "#2563eb", label: "Cobalt", image: "", openHex: false },
     { hex: "#0f172a", label: "Obsidian", image: "", openHex: false }
   ];
   renderDraftVariants();
@@ -3697,9 +4325,8 @@ document.getElementById("btn-save-product").addEventListener("click", () => {
   const category = selectedNpCategory;
   const type = selectedNpType;
   const price = Math.max(1, Number(document.getElementById("np-price").value) || 2400);
-  const sizesRaw = (document.getElementById("np-sizes").value || "S, M, L, XL")
-    .split(",").map(s => s.trim()).filter(Boolean);
-  const sizes = sizesRaw.length ? sizesRaw : ["S", "M", "L", "XL"];
+  const filteredSizes = selectedNpSizes.map(s => String(s).trim().toUpperCase()).filter(isValidSizeForMode);
+  const sizes = filteredSizes.length ? filteredSizes : (isShoeMode() ? ["40"] : ["M"]);
   const badge = CATEGORY_BADGES[category] || CATEGORY_BADGES.men;
 
   const colors = draftVariants.map((v, i) => {
@@ -4310,4 +4937,3 @@ setTimeout(() => {
 </script>
 </body>
 </html>
-
